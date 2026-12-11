@@ -1,0 +1,10 @@
+{
+  "name": "sistem-upgrade-diri",
+  "version": "3.2.0",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  }
+}
