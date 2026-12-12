@@ -21,16 +21,33 @@ jobs:
           cp debug.keystore ~/.android/debug.keystore
       - run: npm install
       - run: npx cap add android
+      - name: Ganti ikon bawaan Capacitor dengan ikon sendiri
+        run: |
+          mkdir -p assets
+          npm install --no-save sharp
+          node -e "require('sharp')('www/assets/icons/icon-512.png').resize(1024,1024).toFile('assets/icon-only.png').then(()=>console.log('ok'))"
+          npx @capacitor/assets generate --android
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+      - name: Beri jarak atas agar tidak tertimpa status bar
+        run: |
+          sed -i 's|padding: 18px 16px calc(var(--nav-height) + 24px + env(safe-area-inset-bottom, 0px));|padding: calc(18px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))) 16px calc(var(--nav-height) + 24px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));|' www/css/styles.css
+          grep -q "safe-area-inset-top" www/css/styles.css
       - name: Atur nomor versi
         run: |
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
           sed -i 's/versionName "1.0"/versionName "3.2"/' android/app/build.gradle
       - run: npx cap sync android
+      - uses: gradle/actions/setup-gradle@v4
       - name: Build APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          for i in 1 2 3; do
+            ./gradlew assembleDebug && exit 0
+            echo "Build gagal (percobaan $i), tunggu lalu coba lagi..."
+            sleep $((i * 60))
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: sistem-upgrade-diri-apk
