@@ -21,16 +21,26 @@ jobs:
           cp debug.keystore ~/.android/debug.keystore
       - run: npm install
       - run: npx cap add android
+      - name: Ganti ikon bawaan Capacitor dengan ikon sendiri
+        run: |
+          convert assets/icon-only.png -resize 1024x1024 assets/icon-only.png
+          npx @capacitor/assets generate --android
       - name: Atur nomor versi
         run: |
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
           sed -i 's/versionName "1.0"/versionName "3.2"/' android/app/build.gradle
       - run: npx cap sync android
+      - uses: gradle/actions/setup-gradle@v4
       - name: Build APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          for i in 1 2 3; do
+            ./gradlew assembleDebug && exit 0
+            echo "Build gagal (percobaan $i), tunggu lalu coba lagi..."
+            sleep $((i * 60))
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: sistem-upgrade-diri-apk
