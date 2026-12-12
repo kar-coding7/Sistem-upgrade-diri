@@ -20,10 +20,11 @@ jobs:
           mkdir -p ~/.android
           cp debug.keystore ~/.android/debug.keystore
       - run: npm install
-      - run: npx cap add android
       - name: Ganti ikon bawaan Capacitor dengan ikon sendiri
         run: |
-          convert assets/icon-only.png -resize 1024x1024 assets/icon-only.png
+          mkdir -p assets
+          npm install --no-save sharp
+          node -e "require('sharp')('www/assets/icons/icon-512.png').resize(1024,1024).toFile('assets/icon-only.png').then(()=>console.log('ok'))"
           npx @capacitor/assets generate --android
       - name: Atur nomor versi
         run: |
