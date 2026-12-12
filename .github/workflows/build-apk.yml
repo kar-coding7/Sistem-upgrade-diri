@@ -27,6 +27,7 @@ jobs:
           npm install --no-save sharp
           node -e "require('sharp')('www/assets/icons/icon-512.png').resize(1024,1024).toFile('assets/icon-only.png').then(()=>console.log('ok'))"
           npx @capacitor/assets generate --android
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
       - name: Atur nomor versi
         run: |
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
