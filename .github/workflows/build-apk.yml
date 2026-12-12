@@ -20,6 +20,7 @@ jobs:
           mkdir -p ~/.android
           cp debug.keystore ~/.android/debug.keystore
       - run: npm install
+      - run: npx cap add android
       - name: Ganti ikon bawaan Capacitor dengan ikon sendiri
         run: |
           mkdir -p assets
