@@ -107,7 +107,7 @@ img {
 
 .app-content {
   flex: 1;
-  padding: 18px 16px calc(var(--nav-height) + 24px + env(safe-area-inset-bottom, 0px));
+  padding: calc(18px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))) 16px calc(var(--nav-height) + 24px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
   width: 100%;
   overflow-x: hidden;
 }
