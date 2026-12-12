@@ -28,6 +28,10 @@ jobs:
           node -e "require('sharp')('www/assets/icons/icon-512.png').resize(1024,1024).toFile('assets/icon-only.png').then(()=>console.log('ok'))"
           npx @capacitor/assets generate --android
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
+      - name: Beri jarak atas agar tidak tertimpa status bar
+        run: |
+          sed -i 's|padding: 18px 16px calc(var(--nav-height) + 24px + env(safe-area-inset-bottom, 0px));|padding: calc(18px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))) 16px calc(var(--nav-height) + 24px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));|' www/css/styles.css
+          grep -q "safe-area-inset-top" www/css/styles.css
       - name: Atur nomor versi
         run: |
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
